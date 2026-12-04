@@ -159,13 +159,20 @@ function apneMeny(apen) {
 }
 
 // Viser delen som id-en hører til, og ruller dit. Et arrangement der datoen er passert gir forsiden
+// «Åpningstider og adresse» og «Om oss» vises som egne sider, uten det store bildet fra forsiden
+const forsideTittel = document.title;
+const sideTitler = { besok: 'Åpningstider og adresse', 'om-oss': 'Om oss' };
+
 function visDel(id, rull) {
   let mal = id ? document.getElementById(id) : null;
   if (mal && mal.closest('[data-til]')?.hidden) mal = null;
   const del = mal?.closest('.fane') ?? deler[0];
   for (const d of deler) d.hidden = d !== del;
+  const erForsiden = del === deler[0];
+  document.body.classList.toggle('egen-side', !erForsiden);
+  document.title = erForsiden ? forsideTittel : `${sideTitler[del.id]} | Bergerud Blomsterutsalg`;
   if (!rull) return;
-  if (mal && mal !== deler[0]) mal.scrollIntoView();
+  if (erForsiden && mal && mal !== del) mal.scrollIntoView();
   else scrollTo(0, 0);
 }
 

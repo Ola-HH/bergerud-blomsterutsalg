@@ -294,6 +294,17 @@ h1 {
   color: inherit;
 }
 
+/* På «Åpningstider og adresse» og «Om oss» vises bare toppen med navnet, ikke det store bildet */
+.egen-side .forside {
+  padding-bottom: 1.5rem;
+}
+
+.egen-side .forside > h1,
+.egen-side .forside-info,
+.egen-side .forside-bilde {
+  display: none;
+}
+
 /* Plass til menyknappen ved siden av «Åpent nå» */
 .status {
   margin-right: 7.5rem;
