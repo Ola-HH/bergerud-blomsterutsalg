@@ -89,6 +89,65 @@ for (const bilde of [...spor.children]) {
   spor.append(kopi);
 }
 
+// Trykk på et bilde i båndet for å se det stort i et galleri. Kopiene viser samme bilde som originalen
+const bandBilder = [...spor.children];
+const antallBilder = bandBilder.length / 2;
+const galleri = document.querySelector('.galleri');
+const galleriBilde = galleri.querySelector('img');
+const galleriTekst = galleri.querySelector('figcaption');
+let galleriNr = 0;
+
+function visBilde(nr) {
+  galleriNr = (nr + antallBilder) % antallBilder;
+  const bilde = bandBilder[galleriNr];
+  galleriBilde.src = bilde.src;
+  galleriBilde.alt = bilde.alt;
+  galleriTekst.textContent = bilde.alt;
+}
+
+bandBilder.forEach((bilde, nr) => {
+  if (nr < antallBilder) {
+    bilde.tabIndex = 0;
+    bilde.setAttribute('role', 'button');
+  } else {
+    bilde.setAttribute('aria-hidden', 'true');
+  }
+  const apne = () => {
+    visBilde(nr % antallBilder);
+    galleri.showModal();
+  };
+  bilde.addEventListener('click', apne);
+  bilde.addEventListener('keydown', (hendelse) => {
+    if (hendelse.key === 'Enter' || hendelse.key === ' ') {
+      hendelse.preventDefault();
+      apne();
+    }
+  });
+});
+
+galleri.querySelector('.galleri-lukk').addEventListener('click', () => galleri.close());
+galleri.querySelector('.galleri-forrige').addEventListener('click', () => visBilde(galleriNr - 1));
+galleri.querySelector('.galleri-neste').addEventListener('click', () => visBilde(galleriNr + 1));
+galleri.addEventListener('click', (hendelse) => {
+  if (hendelse.target === galleri) galleri.close();
+});
+galleri.addEventListener('keydown', (hendelse) => {
+  if (hendelse.key === 'ArrowLeft') visBilde(galleriNr - 1);
+  if (hendelse.key === 'ArrowRight') visBilde(galleriNr + 1);
+});
+
+// Sveip til siden på mobil for å bla
+let sveipStart = null;
+galleri.addEventListener('touchstart', (hendelse) => {
+  sveipStart = hendelse.touches[0].clientX;
+}, { passive: true });
+galleri.addEventListener('touchend', (hendelse) => {
+  if (sveipStart === null) return;
+  const avstand = hendelse.changedTouches[0].clientX - sveipStart;
+  if (Math.abs(avstand) > 50) visBilde(galleriNr + (avstand < 0 ? 1 : -1));
+  sveipStart = null;
+});
+
 // Siden har tre deler: forsiden, åpningstider og om oss. Menyen oppe til høyre bytter mellom dem
 const knapp = document.querySelector('.meny-knapp');
 const meny = document.querySelector('.meny');

@@ -570,7 +570,91 @@ h1 {
   width: auto;
   height: clamp(14rem, 26vw, 23rem);
   border-radius: 4px;
+  cursor: zoom-in;
 }
+
+.band-hint {
+  margin: 1rem var(--marg) 0;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+/* Bildegalleriet */
+
+.galleri {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(15 42 30 / 0.96);
+  color: var(--lys);
+}
+
+.galleri[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html:has(.galleri[open]) {
+  overflow: hidden;
+}
+
+.galleri figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.galleri img {
+  max-width: 86vw;
+  max-height: 80vh;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.galleri figcaption {
+  max-width: 36rem;
+  margin-top: 1rem;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.galleri button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0 0 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--skog);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.galleri-lukk {
+  top: 1rem;
+  right: 1rem;
+}
+
+.galleri-forrige {
+  left: 1rem;
+}
+
+.galleri-neste {
+  right: 1rem;
+}
+
 
 @keyframes rull {
   to {
@@ -1026,6 +1110,20 @@ footer .fot-sosialt {
 
   .sortiment {
     padding: 3.5rem var(--marg);
+  }
+
+  .galleri-forrige,
+  .galleri-neste {
+    top: auto;
+    bottom: 1.25rem;
+  }
+
+  .galleri-forrige {
+    left: calc(50% - 3.75rem);
+  }
+
+  .galleri-neste {
+    right: calc(50% - 3.75rem);
   }
 
   .meny-knapp {

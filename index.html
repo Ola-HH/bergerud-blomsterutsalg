@@ -252,6 +252,7 @@
       <img src="bilder/azalea.webp" width="960" height="1280" loading="lazy" alt="Azalea og busker på rekke">
       <img src="bilder/mangold.webp" width="960" height="1280" loading="lazy" alt="Mangold med røde og gule stilker">
     </div>
+    <p class="band-hint">Trykk på et bilde for å se det større.</p>
   </div>
 
   <section class="sesong" data-sesong="jul">
@@ -430,6 +431,17 @@
   <a href="https://www.facebook.com/p/Bergerud-Blomsterutsalg-61576494479571/">Facebook</a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=Hasleveien+51,+1570+Dilling">Finn veien</a>
 </div>
+
+<!-- Bildegalleriet som åpnes når man trykker på et bilde i bildebåndet (side.js) -->
+<dialog class="galleri" aria-label="Bilder fra drivhuset">
+  <button class="galleri-lukk" type="button" aria-label="Lukk">×</button>
+  <button class="galleri-forrige" type="button" aria-label="Forrige bilde">‹</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button class="galleri-neste" type="button" aria-label="Neste bilde">›</button>
+</dialog>
 
 <script src="side.js"></script>
 </body>
